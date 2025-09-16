@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Amor a la Distancia ❤️</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(135deg, #ff6b6b 0%, #4ecdc4 50%, #45b7d1 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 600px;
+            width: 90%;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            position: relative;
+            animation: fadeIn 2s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hearts {
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 30px;
+            color: #e74c3c;
+            animation: heartbeat 1.5s ease-in-out infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% {
+                transform: translateX(-50%) scale(1);
+            }
+            50% {
+                transform: translateX(-50%) scale(1.2);
+            }
+        }
+
+        h1 {
+            color: #2c3e50;
+            font-size: 2.5em;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .message {
+            font-size: 1.2em;
+            line-height: 1.8;
+            color: #34495e;
+            margin-bottom: 30px;
+            text-align: left;
+        }
+
+        .highlight {
+            color: #e74c3c;
+            font-weight: bold;
+            font-style: italic;
+        }
+
+        .question {
+            font-size: 1.5em;
+            color: #2c3e50;
+            margin: 30px 0;
+            font-weight: bold;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 30px;
+        }
+
+        .btn {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-yes {
+            background: linear-gradient(45deg, #e74c3c, #c0392b);
+            color: white;
+            box-shadow: 0 5px 15px rgba(231, 76, 60, 0.3);
+        }
+
+        .btn-yes:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(231, 76, 60, 0.4);
+        }
+
+        .btn-no {
+            background: linear-gradient(45deg, #e67e22, #d35400);
+            color: white;
+            box-shadow: 0 5px 15px rgba(230, 126, 34, 0.3);
+        }
+
+        .btn-no:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(230, 126, 34, 0.4);
+        }
+
+        .celebration {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .celebration-content {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            animation: celebration 1s ease-in;
+        }
+
+        @keyframes celebration {
+            0% {
+                transform: scale(0.5);
+                opacity: 0;
+            }
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .fireworks {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            animation: firework 2s ease-out infinite;
+        }
+
+        @keyframes firework {
+            0% {
+                transform: translateY(0) scale(1);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) scale(0);
+                opacity: 0;
+            }
+        }
+
+        .floating-hearts {
+            position: fixed;
+            top: 100%;
+            animation: floatUp 3s ease-in-out infinite;
+            font-size: 20px;
+            color: #e74c3c;
+            z-index: 999;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="hearts">💕 💖 💕</div>
+        
+        <h1>Mi Amor a la Distancia...</h1>
+        
+        <div class="message">
+            <p>Sé que apenas nos conocimos hace <span class="highlight">3 días</span>, pero contigo he aprendido que el <span class="highlight">amor a primera vista</span> sí existe. Desde el primer momento que te vi, supe que eras especial, que eras diferente a todas las demás.</p>
+            
+            <p>Aunque miles de kilómetros nos separen, quiero que sepas que mi amor por ti <span class="highlight">no conoce distancias ni tiempo</span>. En estos 3 días has logrado lo que nadie había conseguido antes: <span class="highlight">enseñarme qué significa amar de verdad</span>.</p>
+            
+            <p>Eres mi <span class="highlight">luz en la oscuridad</span>, mi <span class="highlight">razón de sonreír</span> cada mañana, y mi <span class="highlight">motivación</span> para ser mejor persona cada día. <span class="highlight">Te quiero mucho</span>, más de lo que las palabras pueden expresar.</p>
+            
+            <p>Si estuviera allá contigo ahora mismo, <span class="highlight">te daría un beso enorme</span> que te demostraría todo el cariño que siento por ti. Cada mensaje tuyo es un regalo, cada conversación es un tesoro, y cada momento que hablamos hace que mi día sea perfecto.</p>
+            
+            <p>Sé que apenas llevamos 3 días conociéndonos, pero mi corazón ya siente algo muy especial por ti. Tu cariño me acompaña a donde quiera que voy, y mis pensamientos viajan hasta ti con cada latido de mi corazón.</p>
+        </div>
+        
+        <div class="question">
+            Solo han pasado 3 días, pero ya sé que te quiero con todo mi corazón ❤️
+            <br><br>
+            <small style="font-size: 0.8em; color: #666;">Si sientes algo parecido, escríbeme en Instagram 📱💕</small>
+        </div>
+        
+        <div class="buttons">
+            <button class="btn btn-yes" onclick="celebrate()">¡Qué Lindo! 😍</button>
+            <button class="btn btn-no" onclick="sendMessage()">Me Gustas Mucho 🌹</button>
+        </div>
+    </div>
+
+    <div class="celebration" id="celebration">
+        <div class="celebration-content">
+            <h1 style="color: #e74c3c; margin-bottom: 20px;">¡Ahora escríbeme! 📱✨</h1>
+            <p style="font-size: 1.3em; margin-bottom: 20px;">Mi mensaje te está esperando en Instagram</p>
+            <p style="font-size: 1.1em; color: #7f8c8d;">Cuéntame qué piensas de todo esto... 😊💕</p>
+            <div style="margin-top: 30px; font-size: 2em;">📱 💬 💕 ✨</div>
+        </div>
+    </div>
+
+    <script>
+        function celebrate() {
+            document.getElementById('celebration').style.display = 'flex';
+            createFireworks();
+            createFloatingHearts();
+            playConfettiAnimation();
+            
+            // Encourage real Instagram response
+            setTimeout(() => {
+                alert('📱 ¡Ahora escríbeme en Instagram!\n\nSi te gustó mi mensaje, cuéntame qué piensas. Me encantaría saber cómo te hizo sentir 😊💕\n\n¡Espero tu respuesta! ❤️');
+            }, 3000);
+        }
+
+        function sendMessage() {
+            // Encourage real Instagram response
+            setTimeout(() => {
+                alert('📱 ¡Respóndeme en Instagram!\n\nSi sientes lo mismo que yo, escríbeme. Me harías muy feliz saber qué piensas de mi mensaje 😊\n\n¡Te estaré esperando! 🌹💕');
+            }, 2000);
+        }
+
+        function createFireworks() {
+            for (let i = 0; i < 20; i++) {
+                setTimeout(() => {
+                    const firework = document.createElement('div');
+                    firework.className = 'fireworks';
+                    firework.style.left = Math.random() * 100 + '%';
+                    firework.style.backgroundColor = getRandomColor();
+                    document.body.appendChild(firework);
+                    
+                    setTimeout(() => {
+                        firework.remove();
+                    }, 2000);
+                }, i * 100);
+            }
+        }
+
+        function createFloatingHearts() {
+            for (let i = 0; i < 15; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.className = 'floating-hearts';
+                    heart.innerHTML = '💖';
+                    heart.style.left = Math.random() * 100 + '%';
+                    heart.style.animationDelay = Math.random() * 2 + 's';
+                    document.body.appendChild(heart);
+                    
+                    setTimeout(() => {
+                        heart.remove();
+                    }, 3000);
+                }, i * 200);
+            }
+        }
+
+        function getRandomColor() {
+            const colors = ['#e74c3c', '#f39c12', '#e67e22', '#d35400', '#c0392b'];
+            return colors[Math.floor(Math.random() * colors.length)];
+        }
+
+        function playConfettiAnimation() {
+            // Create more visual celebration effects
+            document.body.style.animation = 'none';
+            setTimeout(() => {
+                document.body.style.animation = '';
+            }, 100);
+        }
+
+        // Add some ambient romantic touches
+        document.addEventListener('DOMContentLoaded', function() {
+            // Create subtle floating particles
+            setInterval(() => {
+                if (Math.random() < 0.1) {
+                    const particle = document.createElement('div');
+                    particle.innerHTML = '✨';
+                    particle.style.position = 'fixed';
+                    particle.style.left = Math.random() * 100 + '%';
+                    particle.style.top = '100%';
+                    particle.style.fontSize = '12px';
+                    particle.style.opacity = '0.7';
+                    particle.style.pointerEvents = 'none';
+                    particle.style.animation = 'floatUp 4s ease-out forwards';
+                    document.body.appendChild(particle);
+                    
+                    setTimeout(() => {
+                        particle.remove();
+                    }, 4000);
+                }
+            }, 3000);
+        });
+    </script>
+</body>
+</html>
